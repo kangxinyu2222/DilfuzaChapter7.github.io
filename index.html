@@ -8,24 +8,29 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
         
-        /* 核心修复：使用 100dvh 适配移动端视口 (Mobile Viewport Fix) */
+        /* 核心修复：重置 html 和 body 的高度逻辑 */
         html {
             height: 100%;
             width: 100%;
+            overflow: hidden;
         }
         
         body { 
-            /* 使用 100dvh 解决移动端浏览器地址栏遮挡问题 */
-            min-height: 100vh;
-            height: 100dvh; 
+            /* 关键修复：移除 min-height: 100vh，避免被浏览器工具栏遮挡 */
+            height: 100%;
+            height: 100dvh; /* 优先使用动态视口高度 */
             width: 100%;
-            overflow: hidden; /* 防止整体页面滚动 (Prevent body scroll) */
-            position: fixed;  /* 锁定页面 (Lock page) */
+            position: fixed; /* 强制固定页面，防止滚动回弹 */
+            top: 0;
+            left: 0;
+            overflow: hidden;
             font-family: 'Nunito', sans-serif; 
             background-color: #f3f4f6; 
             overscroll-behavior: none; 
             user-select: none; 
             -webkit-tap-highlight-color: transparent;
+            display: flex;
+            flex-direction: column;
         }
 
         /* 底部安全区域适配 (Safe Area for iPhone X+) */
@@ -98,7 +103,7 @@
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="flex flex-col bg-gray-50">
+<body class="bg-gray-50"> <!-- class removed here, defined in css above -->
 
     <!-- Top Header -->
     <header class="h-auto min-h-[3.5rem] bg-blue-600 shadow-md flex items-center justify-between z-20 px-4 py-2 shrink-0 relative">
@@ -211,7 +216,7 @@
     </main>
 
     <!-- Bottom Navigation -->
-    <nav class="bg-white border-t border-gray-100 flex justify-around items-center shrink-0 z-30 pb-safe pt-2 min-h-[4rem] shadow-[0_-1px_3px_rgba(0,0,0,0.05)] w-full relative">
+    <nav class="bg-white border-t border-gray-100 flex justify-around items-center shrink-0 z-40 pb-safe pt-2 min-h-[4rem] shadow-[0_-1px_3px_rgba(0,0,0,0.05)] w-full relative">
         <div onclick="switchView('flashcards')" class="nav-item active" id="nav-flashcards">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
             <span class="text-[10px]">背单词</span>
